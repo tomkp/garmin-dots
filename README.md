@@ -12,11 +12,8 @@ Awake, and always on, at the watch's 390 by 390.
 
 ## Install it
 
-You need the watch, its USB cable and a computer. It takes about two
-minutes, and there's nothing to build.
-
-Dot Face is also on its way to Garmin's Connect IQ store, where it's awaiting
-approval. Until it's there, this is the way.
+Dot Face is awaiting approval for Garmin's Connect IQ store. Until then, it
+goes onto the watch over USB, from a computer.
 
 **1. Download the file for your watch**
 
@@ -25,8 +22,8 @@ approval. Until it's there, this is the way.
 | Forerunner 165 | [DotFace-fr165.prg](https://github.com/tomkp/garmin-dots/releases/latest/download/DotFace-fr165.prg) |
 | Forerunner 165 Music | [DotFace-fr165m.prg](https://github.com/tomkp/garmin-dots/releases/latest/download/DotFace-fr165m.prg) |
 
-Not sure which you have? The Music is the one that can store songs. The
-model is on the box, and on the watch under Settings → System → About.
+The Music is the model that can store songs. The model's name is on the
+box, and on the watch under Settings → System → About.
 
 **2. Plug the watch into the computer**
 
@@ -45,12 +42,11 @@ watch and unplug it.
 Hold the **UP** button → **Watch Face** → scroll to **Dot Face** and
 select it.
 
-That's it. There are no settings: 12 or 24 hours, the step goal and Always
+There are no settings: 12 or 24 hours, the step goal and Always
 On are the watch's own.
 
-**Not there?** The usual cause is the file for the other model: delete it
-from `GARMIN/APPS` and copy the right one. To
-remove Dot Face, delete `DotFace-fr165.prg` (or `-fr165m`) from
+If it isn't in the list, the file is probably the one for the other
+model: delete it from `GARMIN/APPS` and copy the right one. To remove Dot Face, delete `DotFace-fr165.prg` (or `-fr165m`) from
 `GARMIN/APPS` the same way you copied it.
 
 ## What it shows
@@ -156,22 +152,22 @@ time is one column wide rather than five.
 
 ## For agents
 
-If you're an AI agent setting this up for someone, the short version:
+Notes for an AI agent setting this up for someone.
 
-- **What it is:** a Connect IQ watch face in Monkey C, for the devices `fr165`
+- It's a Connect IQ watch face in Monkey C, for the devices `fr165`
   and `fr165m` only.
-- **To install without building:** download `DotFace-fr165.prg` or
+- To install without building, download `DotFace-fr165.prg` or
   `DotFace-fr165m.prg` from
   `https://github.com/tomkp/garmin-dots/releases/latest/download/` and copy it
   to `GARMIN/APPS` on the watch, which mounts over MTP (not as a disk on
   macOS).
-- **To build:** macOS, with Garmin's SDK Manager, an SDK and both devices
+- Building needs macOS, with Garmin's SDK Manager, an SDK and both devices
   downloaded, and Java. `scripts/build.sh [fr165|fr165m]` writes
   `bin/DotFace-<device>.prg`; `scripts/test.sh` runs the unit tests on the
   simulator; `scripts/sim.sh demo` runs it there with made-up data.
-- **Don't** commit `developer_key.der`, which `scripts/key.sh` makes on the
-  first build.
-- **Settings:** none.
+- `developer_key.der`, which `scripts/key.sh` makes on the first build,
+  stays out of git.
+- There are no settings.
 
 ## See also
 
