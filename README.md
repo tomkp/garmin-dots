@@ -39,10 +39,34 @@ reach less than 3px and move 6px, and the date's dots are 2px squares on a
 
 ## Putting it on your watch
 
-Dot Face isn't in the Connect IQ store, so you build it and copy it onto
-the watch over USB. The scripts are for macOS.
+Dot Face isn't in the Connect IQ store yet, so you copy it onto the watch
+over USB.
 
-### 1. Set up Garmin's SDK (once)
+### 1. Download it
+
+From the [latest release](https://github.com/tomkp/garmin-dots/releases/latest),
+download `DotFace-fr165.prg` for the Forerunner 165, or `DotFace-fr165m.prg`
+for the 165 Music.
+
+### 2. Copy it to the watch
+
+Plug the watch in and copy the file into its `GARMIN/APPS` folder, then
+unplug it. If the watch doesn't show up in Finder, it's
+connecting over MTP, and [OpenMTP](https://openmtp.ganeshrvel.com) will copy
+the file.
+
+### 3. Choose it
+
+On the watch, hold **UP** → **Watch Face**, and scroll to **Dot Face**.
+
+There are no settings: 12 or 24 hours, the step goal and Always On are the
+watch's own.
+
+## Building it yourself
+
+The scripts are for macOS.
+
+### Set up Garmin's SDK (once)
 
 ```sh
 brew install --cask connectiq-sdk-manager
@@ -59,7 +83,7 @@ Then open **SDK Manager** and:
 The SDK's compiler needs Java. If `java -version` finds none,
 `brew install --cask temurin` installs one.
 
-### 2. Build it
+### Build it
 
 ```sh
 git clone https://github.com/tomkp/garmin-dots.git
@@ -73,19 +97,7 @@ with. It's kept out of git. Keep a copy if you mean to put a build of your
 own in the Connect IQ store, which only takes updates signed with the key
 an app was first uploaded with.
 
-### 3. Copy it to the watch
-
-Plug the watch in and copy `bin/DotFace-fr165.prg` into its `GARMIN/APPS`
-folder, then unplug it. If the watch doesn't show up in Finder, it's
-connecting over MTP, and [OpenMTP](https://openmtp.ganeshrvel.com) will copy
-the file.
-
-### 4. Choose it
-
-On the watch, hold **UP** → **Watch Face**, and scroll to **Dot Face**.
-
-There are no settings: 12 or 24 hours, the step goal and Always On are the
-watch's own.
+Then copy `bin/DotFace-fr165.prg` to the watch as above.
 
 ## Working on it
 
