@@ -2,16 +2,16 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
 
-//! Dot Deck's dot engine (dots.c) on a watch: everything on the screen is a
+//! The dot engine: everything on the screen is a
 //! dot. A size picks how big the dots are and the pitch they're laid out on,
 //! so one 5x7 font makes the labels (S), the values (M) and the time (XL).
-//! The Forerunner 165 has the Waveshare panel's pixel density, about 325 to
-//! the inch, so these are Dot Deck's sizes and look as big.
+//! The sizes are for the Forerunner 165's screen, about 325 pixels to the
+//! inch.
 //!
 //! Coordinates are dot centres: text at (x, y) has its top-left dot there,
 //! and a width runs from the first dot's centre to the last's.
 module Dots {
-    // Dot Deck's palette, on the AMOLED's true black, where an unlit dot is off.
+    // The palette, on the AMOLED's true black, where an unlit dot is off.
     const DIM = 0x34363A;    // an unlit LED: what makes the matrix read as one
     const GREY = 0x969AA0;   // labels
     const WHITE = 0xF5F6F8;

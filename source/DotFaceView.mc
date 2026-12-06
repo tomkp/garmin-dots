@@ -9,7 +9,7 @@ import Toybox.WatchUi;
 //! time's pitch. See DotFaceView.drawAlwaysOn.
 const ALWAYS_ON_SHIFT = 6;
 
-//! Dot Deck's clock card as a watch face: the battery, the date and the time
+//! The watch face: the battery, the date and the time
 //! in giant dots; steps and heart rate underneath, and VO2 max, which hardly
 //! changes, in small dots at the bottom. Round the edge, a ring of 60 dots
 //! lights up as the day's steps near their goal, all green once they're
@@ -41,7 +41,7 @@ class DotFaceView extends WatchUi.WatchFace {
     ] as Array<String>;
     const BATTERY_CELLS = 8;
 
-    //! Dot Deck's pet's heart
+    //! A heart, by the heart rate
     const HEART = [
         ".##.##.",
         "#######",

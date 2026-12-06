@@ -1,8 +1,12 @@
 import Toybox.Lang;
 
-//! The classic 5x7 ASCII font (Adafruit GFX's "glcdfont", BSD licence), as
-//! Dot Deck has it in font5x7.c: printable ASCII from space to "~", five
-//! bytes a glyph, one byte a column, the lowest bit the top row.
+// The glyph table is the "glcdfont" from the Adafruit GFX Library:
+// Copyright (c) 2012 Adafruit Industries. All rights reserved.
+// Used under its BSD licence, which is in full in THIRD-PARTY-NOTICES.
+
+//! The classic 5x7 ASCII font (Adafruit GFX's "glcdfont", BSD licence):
+//! printable ASCII from space to "~", five bytes a glyph, one byte a
+//! column, the lowest bit the top row.
 module Font {
     const FIRST = 32;
     const LAST = 126;

@@ -1,7 +1,7 @@
 import Toybox.Lang;
 
 //! The face's words and numbers, in capitals: the 5x7 font is ASCII, so the
-//! day and month are always in English, as on Dot Deck.
+//! day and month are always in English.
 module Format {
     const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as Array<String>;
     const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"] as Array<String>;

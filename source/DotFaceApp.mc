@@ -2,7 +2,7 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-//! A watch face in Dot Deck's dot matrix: the time, date, battery, steps,
+//! A watch face in a dot matrix: the time, date, battery, steps,
 //! heart rate and VO2 max, all in dots.
 class DotFaceApp extends Application.AppBase {
     function initialize() {
