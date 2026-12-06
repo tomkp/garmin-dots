@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Face: a dot-matrix watch face for the Garmin Forerunner 165</title>
+<meta name="description" content="A free, open-source dot-matrix watch face for the Garmin Forerunner 165 and 165 Music: time, date, battery, steps, heart rate and VO2 max, all in dots.">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--panel:#0b0c0d;--dim:#34363a;--grey:#969aa0;--white:#f5f6f8;--accent:#ff4828;--green:#4ade80;--blue:#60a5fa}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--white);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+main{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+a{color:var(--white);text-underline-offset:.2em}
+a:hover{color:var(--accent)}
+.label{font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:1;margin:.6rem 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:0 0 1rem;line-height:1.2}
+h3{font-size:1.05rem;margin:2rem 0 .5rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;color:var(--white);max-width:34rem}
+.muted{color:var(--grey)}
+.rule{height:4px;margin:3rem 0;background:radial-gradient(circle,var(--dim) 1.5px,transparent 1.6px) 0 0/10px 4px repeat-x}
+.shots{display:flex;gap:1rem;margin:2rem 0;flex-wrap:wrap}
+.shots figure{margin:0;flex:1 1 11rem;max-width:17rem}
+.shots img{display:block;width:100%;height:auto;border-radius:50%;border:6px solid #17181a}
+.shots figcaption{text-align:center;margin-top:.6rem}
+.buttons{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.5rem 0 .75rem}
+.button{display:inline-block;padding:.8rem 1.2rem;border-radius:999px;background:var(--accent);color:#000;font-weight:700;text-decoration:none}
+.button:hover{background:var(--white);color:#000}
+.button.ghost{background:transparent;color:var(--white);border:1px solid var(--dim)}
+.button.ghost:hover{border-color:var(--white);background:transparent;color:var(--white)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 1.5rem 3.2rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--dim);display:grid;place-items:center;font:600 .95rem ui-monospace,Menlo,monospace;color:var(--accent)}
+ol.steps strong{display:block;margin-bottom:.2rem}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#17181a;padding:.1em .35em;border-radius:4px}
+.table{overflow-x:auto;margin:0 0 1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .9rem .5rem 0;border-bottom:1px solid #1d1f21;white-space:nowrap}
+th{font:600 .7rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+td.wrap{white-space:normal}
+.blue{color:var(--blue)}.green{color:var(--green)}.orange{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid #1d1f21;border-radius:14px;padding:1.25rem}
+.card h3{margin-top:0}
+footer{color:var(--grey);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p class="label">Watch face · Garmin Forerunner 165</p>
+<h1>Dot Face</h1>
+<p class="lede">A dot-matrix watch face. Everything is a dot on the screen's true black, in white, grey and a hot orange.</p>
+<div class="buttons">
+<a class="button" href="#install">Install it</a>
+<a class="button ghost" href="https://github.com/tomkp/garmin-dots">View on GitHub</a>
+</div>
+<div class="shots">
+<figure><img src="https://raw.githubusercontent.com/tomkp/garmin-dots/main/screenshots/awake.png" width="390" height="390" alt="Dot Face awake: battery 76%, Sat 03 Oct, 08:45, 7614 steps, heart rate 54, VO2 max 52, inside a ring of dots"><figcaption class="label">Awake</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/tomkp/garmin-dots/main/screenshots/always-on.png" width="390" height="390" alt="Dot Face always on: the date and time in thin grey dots"><figcaption class="label">Always on</figcaption></figure>
+</div>
+<div class="rule"></div>
+<section>
+<p class="label">What it shows</p>
+<h2>The day at a glance</h2>
+<div class="table"><table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td>Top</td><td class="wrap">Battery, as a battery in dots and a percentage. Orange at 15% and under, green while charging.</td></tr>
+<tr><td>Middle</td><td class="wrap">The date over the time in giant dots, 12 or 24 hour as the watch is set.</td></tr>
+<tr><td>Below</td><td class="wrap">Today's steps, green once you've reached your goal, and heart rate.</td></tr>
+<tr><td>Bottom</td><td class="wrap">VO2 max, from the watch's performance stats.</td></tr>
+<tr><td>The ring</td><td class="wrap">60 dots that light up as the day's steps near their goal. While the watch is awake, an orange dot runs round with the seconds.</td></tr>
+</table></div>
+<p class="muted">With Always On turned on, the face thins to the date and time in grey dots and shifts them each minute, to protect the screen. There are no settings to learn.</p>
+</section>
+<div class="rule"></div>
+<section id="install">
+<p class="label">Install</p>
+<h2>On your watch in about two minutes</h2>
+<p class="muted">You need the watch, its USB cable and a computer. There's nothing to build.</p>
+<div class="buttons">
+<a class="button" href="https://github.com/tomkp/garmin-dots/releases/latest/download/DotFace-fr165.prg">Download for Forerunner 165</a>
+<a class="button" href="https://github.com/tomkp/garmin-dots/releases/latest/download/DotFace-fr165m.prg">Download for 165 Music</a>
+</div>
+<p class="muted">Not sure which you have? The Music is the one that can store songs. The model is on the box, and on the watch under Settings → System → About.</p>
+<ol class="steps" style="margin-top:2rem">
+<li><strong>Download the file for your watch</strong>Use one of the two buttons above.</li>
+<li><strong>Plug the watch into the computer</strong>On Windows it shows up in File Explorer, like a USB stick. On a Mac it doesn't show up in Finder: install <a href="https://openmtp.ganeshrvel.com">OpenMTP</a> (free), open it, and the watch appears on the right-hand side.</li>
+<li><strong>Copy the file into <code>GARMIN/APPS</code></strong>Drag the <code>.prg</code> file into the watch's <code>GARMIN</code> → <code>APPS</code> folder. Then eject the watch and unplug it.</li>
+<li><strong>Choose it on the watch</strong>Hold the <b>UP</b> button → <b>Watch Face</b> → scroll to <b>Dot Face</b> and select it.</li>
+</ol>
+<p class="muted">Not there? The usual cause is the file for the other model: delete it from <code>GARMIN/APPS</code> and copy the right one.</p>
+</section>
+<div class="rule"></div>
+<footer>
+<p>Free and open source, under the MIT licence. <a href="https://github.com/tomkp/garmin-dots">Source, details and build instructions on GitHub</a>.</p>
+<p>See also <a href="https://tomkp.github.io/garmin-pacer/">Pacer</a>, a race data field for the same watch.</p>
+<p>Not affiliated with Garmin. Garmin and Forerunner are trademarks of Garmin Ltd.</p>
+</footer>
+</main>
+</body>
+</html>
