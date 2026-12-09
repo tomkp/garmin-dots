@@ -14,8 +14,29 @@ reached, the steps and the whole ring green; and always on. At the watch's
 
 ## Install it
 
-Dot Face is awaiting approval for Garmin's Connect IQ store. Until then, it
-goes onto the watch over USB, from a computer.
+Dot Face is in Garmin's Connect IQ store:
+**[Dot Face on the Connect IQ store](https://apps.garmin.com/apps/33290c24-610d-41c1-928f-a6cfd1047e51)**.
+
+**1. Install it from your phone**
+
+Open that link on your phone, or search for **Dot Face** in Garmin's
+Connect IQ app, and install it. It goes onto the watch the next time the
+watch syncs with the phone.
+
+**2. Choose it on the watch**
+
+Hold the **UP** button → **Watch Face** → scroll to **Dot Face** and
+select it.
+
+12 or 24 hours, the step goal and Always On are the watch's own settings.
+The face has one of its own: see [Settings](#settings).
+
+The store has version 1.0.0 for now, which doesn't have the setting.
+[Version 1.1.0](https://github.com/tomkp/garmin-dots/releases/tag/v1.1.0), which does, goes onto the watch over USB, as below.
+
+### Without the store, over USB
+
+The same face can go onto the watch from a computer.
 
 **1. Download the file for your watch**
 
@@ -37,19 +58,12 @@ box, and on the watch under Settings → System → About.
 **3. Copy the file into the watch's `GARMIN/APPS` folder**
 
 Drag the `.prg` file you downloaded into `GARMIN` → `APPS`. Then eject the
-watch and unplug it.
-
-**4. Choose it on the watch**
-
-Hold the **UP** button → **Watch Face** → scroll to **Dot Face** and
-select it.
-
-12 or 24 hours, the step goal and Always On are the watch's own settings.
-The face has one of its own: see [Settings](#settings).
+watch and unplug it, and choose Dot Face on the watch as above.
 
 If it isn't in the list, the file is probably the one for the other
-model: delete it from `GARMIN/APPS` and copy the right one. To remove Dot Face, delete `DotFace-fr165.prg` (or `-fr165m`) from
-`GARMIN/APPS` the same way you copied it.
+model: delete it from `GARMIN/APPS` and copy the right one. To remove Dot
+Face, delete `DotFace-fr165.prg` (or `-fr165m`) from `GARMIN/APPS` the same
+way you copied it.
 
 ## What it shows
 
@@ -89,9 +103,9 @@ ring's lit dots are white, and green once the step goal is reached.
 On the watch: hold the **UP** button → **Watch Face** → scroll to **Dot
 Face** → **Customize**, and pick a colour.
 
-Installed from the Connect IQ store, the face also has the setting in the
-Connect IQ app on the phone. A `.prg` copied onto the watch only has the
-watch's menu.
+The setting is new in version 1.1.0. Once the Connect IQ store has 1.1.0,
+the face installed from there also has the setting in the Connect IQ app
+on the phone. A `.prg` copied onto the watch only has the watch's menu.
 
 ## Building it yourself
 
@@ -173,7 +187,11 @@ Notes for an AI agent setting this up for someone.
 
 - It's a Connect IQ watch face in Monkey C, for the devices `fr165`
   and `fr165m` only.
-- To install without building, download `DotFace-fr165.prg` or
+- It's in the Connect IQ store at
+  `https://apps.garmin.com/apps/33290c24-610d-41c1-928f-a6cfd1047e51`,
+  installed from Garmin's Connect IQ phone app. The store has 1.0.0, without
+  the setting, until 1.1.0 is approved there.
+- To install the latest without the store, download `DotFace-fr165.prg` or
   `DotFace-fr165m.prg` from
   `https://github.com/tomkp/garmin-dots/releases/latest/download/` and copy it
   to `GARMIN/APPS` on the watch, which mounts over MTP (not as a disk on
@@ -191,8 +209,9 @@ Notes for an AI agent setting this up for someone.
 
 ## See also
 
-[Pacer](https://github.com/tomkp/garmin-pacer), a data field for races on
-the same watch.
+[Pacer](https://github.com/tomkp/garmin-pacer), a data field for races, and
+[Dial Face](https://github.com/tomkp/garmin-dial), an analog watch face,
+both for the same watch.
 
 ## Licence
 
