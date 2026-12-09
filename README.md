@@ -10,7 +10,7 @@ Awake, three quarters of the way to the day's step goal; with the goal
 reached, the steps and the whole ring green; and always on. At the watch's
 390 by 390.
 
-**[tomkp.github.io/garmin-dots](https://tomkp.github.io/garmin-dots/)** · **[Install it](#install-it)** · [What it shows](#what-it-shows) · [Building it yourself](#building-it-yourself)
+**[tomkp.github.io/garmin-dots](https://tomkp.github.io/garmin-dots/)** · **[Install it](#install-it)** · [What it shows](#what-it-shows) · [Settings](#settings) · [Building it yourself](#building-it-yourself)
 
 ## Install it
 
@@ -44,8 +44,8 @@ watch and unplug it.
 Hold the **UP** button → **Watch Face** → scroll to **Dot Face** and
 select it.
 
-There are no settings: 12 or 24 hours, the step goal and Always
-On are the watch's own.
+12 or 24 hours, the step goal and Always On are the watch's own settings.
+The face has one of its own: see [Settings](#settings).
 
 If it isn't in the list, the file is probably the one for the other
 model: delete it from `GARMIN/APPS` and copy the right one. To remove Dot Face, delete `DotFace-fr165.prg` (or `-fr165m`) from
@@ -59,7 +59,7 @@ model: delete it from `GARMIN/APPS` and copy the right one. To remove Dot Face, 
 | **Middle** | The date (`SAT 03 OCT`) over the time in giant dots, 24-hour or 12-hour as the watch is set |
 | **Under the rule** | **STEPS** today, green once you've reached the goal, and **HEART** rate, by a heart in orange dots: live from the wrist sensor, or the last reading in the watch's history |
 | **Bottom** | **VO2 MAX**, the running figure from the watch's Performance Stats. It hardly changes, so it's in small dots |
-| **Round the edge** | 60 dots that light up clockwise from 12 as the day's steps near their goal, all green once you're there. While the watch is awake a hot orange dot runs round the ring with the seconds |
+| **Round the edge** | 60 dots that light up clockwise from 12 as the day's steps near their goal, all green once you're there. While the watch is awake a dot runs round the ring with the seconds: orange, or the colour picked in [Settings](#settings) |
 
 A reading the watch doesn't have shows as dim `--`: heart rate with the watch
 off your wrist, or VO2 max before the watch has worked one out (it needs
@@ -79,6 +79,19 @@ even ones. A pixel lit one minute is never lit the next: the time's dots
 reach less than 3px and move 6px, and the date's dots are 2px squares on a
 4px pitch, which the move puts in the gaps between rows.
 `test/DotsTest.mc` checks those numbers.
+
+## Settings
+
+The face has one setting: the colour of the seconds dot. It can be orange,
+electric blue, yellow, pink or purple. White and green are left out, as the
+ring's lit dots are white, and green once the step goal is reached.
+
+On the watch: hold the **UP** button → **Watch Face** → scroll to **Dot
+Face** → **Customize**, and pick a colour.
+
+Installed from the Connect IQ store, the face also has the setting in the
+Connect IQ app on the phone. A `.prg` copied onto the watch only has the
+watch's menu.
 
 ## Building it yourself
 
@@ -128,8 +141,9 @@ scripts/package.sh     # bin/DotFace.iq for the Connect IQ store
 
 The simulator has walked no steps and has no VO2 max, so `sim.sh demo` builds
 in `source/Demo.mc` in place of the watch's readings. On the simulator,
-Settings → Display Mode → Always-On shows the always-on face, and Settings →
-Time Display switches between 12 and 24 hours.
+Settings → Display Mode → Always-On shows the always-on face, Settings →
+Time Display switches between 12 and 24 hours, and Settings → Trigger App
+Settings opens the watch's menu for the seconds dot.
 
 `scripts/icon.py` draws the launcher icon (it needs Pillow).
 
@@ -141,6 +155,7 @@ source/
                   dotted rules, ASCII-art sprites
   Font.mc         the 5x7 glyph table (Adafruit GFX's glcdfont)
   DotFaceView.mc  the face, awake and always on
+  Settings.mc     the seconds dot's colour, and its menu on the watch
   Readings.mc     battery, steps, heart rate and VO2 max from the watch
   Demo.mc         made-up readings for `sim.sh demo`
   Format.mc       the time, date and numbers as the face shows them
@@ -169,7 +184,10 @@ Notes for an AI agent setting this up for someone.
   simulator; `scripts/sim.sh demo` runs it there with made-up data.
 - `developer_key.der`, which `scripts/key.sh` makes on the first build,
   stays out of git.
-- There are no settings.
+- The one setting is the property `SecondsColour`, the seconds dot's
+  colour: 0 orange, 1 electric blue, 2 yellow, 3 pink, 4 purple, in
+  `resources/settings/`. On a sideloaded build it can only be changed from
+  the watch: Watch Face → Dot Face → Customize.
 
 ## See also
 

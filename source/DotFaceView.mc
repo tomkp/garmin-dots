@@ -13,8 +13,8 @@ const ALWAYS_ON_SHIFT = 6;
 //! in giant dots; steps and heart rate underneath, and VO2 max, which hardly
 //! changes, in small dots at the bottom. Round the edge, a ring of 60 dots
 //! lights up as the day's steps near their goal, all green once they're
-//! there, and while the watch is awake a hot dot runs round it with the
-//! seconds.
+//! there, and while the watch is awake a dot runs round it with the
+//! seconds, orange or the colour picked in the settings.
 //!
 //! Laid out for the Forerunner 165's 390 pixels.
 class DotFaceView extends WatchUi.WatchFace {
@@ -104,13 +104,13 @@ class DotFaceView extends WatchUi.WatchFace {
         WatchUi.requestUpdate();
     }
 
-    //! The steps ring with its first `lit` dots lit, and the seconds dot on it
-    //! if there's a `second`.
+    //! The steps ring with its first `lit` dots lit, and the seconds dot on it,
+    //! in the colour of the setting, if there's a `second`.
     private function drawRing(dc as Dc, lit as Number, colour as Number, second as Number?) as Void {
         Dots.ring(dc, CX, CY, RING_RADIUS, RING_DOTS, 0, lit, Dots.M, colour);
         Dots.ring(dc, CX, CY, RING_RADIUS, RING_DOTS, lit, RING_DOTS, Dots.M, Dots.DIM);
         if (second != null) {
-            Dots.ring(dc, CX, CY, RING_RADIUS, RING_DOTS, second, second + 1, Dots.L, Dots.ACCENT);
+            Dots.ring(dc, CX, CY, RING_RADIUS, RING_DOTS, second, second + 1, Dots.L, Settings.secondsColour());
         }
     }
 

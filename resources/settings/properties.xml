@@ -1,0 +1,5 @@
+<properties>
+    <!-- The seconds dot's colour, by its place in Settings.COLOURS: orange,
+         electric blue, yellow, pink or purple -->
+    <property id="SecondsColour" type="number">0</property>
+</properties>

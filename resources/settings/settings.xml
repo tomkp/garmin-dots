@@ -1,0 +1,13 @@
+<!-- The phone's settings for Dot Face (on the watch, Settings.mc has the
+     same in a menu): the colour of the seconds dot. -->
+<settings>
+    <setting propertyKey="@Properties.SecondsColour" title="@Strings.SecondsDot">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Orange</listEntry>
+            <listEntry value="1">@Strings.ElectricBlue</listEntry>
+            <listEntry value="2">@Strings.Yellow</listEntry>
+            <listEntry value="3">@Strings.Pink</listEntry>
+            <listEntry value="4">@Strings.Purple</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

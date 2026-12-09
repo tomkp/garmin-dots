@@ -1,3 +1,11 @@
 <strings>
     <string id="AppName">Dot Face</string>
+
+    <!-- Settings -->
+    <string id="SecondsDot">Seconds dot</string>
+    <string id="Orange">Orange</string>
+    <string id="ElectricBlue">Electric blue</string>
+    <string id="Yellow">Yellow</string>
+    <string id="Pink">Pink</string>
+    <string id="Purple">Purple</string>
 </strings>
