@@ -31,9 +31,6 @@ select it.
 12 or 24 hours, the step goal and Always On are the watch's own settings.
 The face has one of its own: see [Settings](#settings).
 
-The store has version 1.0.0 for now, which doesn't have the setting.
-[Version 1.1.0](https://github.com/tomkp/garmin-dots/releases/tag/v1.1.0), which does, goes onto the watch over USB, as below.
-
 ### Without the store, over USB
 
 The same face can go onto the watch from a computer.
@@ -103,9 +100,9 @@ ring's lit dots are white, and green once the step goal is reached.
 On the watch: hold the **UP** button → **Watch Face** → scroll to **Dot
 Face** → **Customize**, and pick a colour.
 
-The setting is new in version 1.1.0. Once the Connect IQ store has 1.1.0,
-the face installed from there also has the setting in the Connect IQ app
-on the phone. A `.prg` copied onto the watch only has the watch's menu.
+Installed from the Connect IQ store, the face also has the setting in the
+Connect IQ app on the phone. A `.prg` copied onto the watch only has the
+watch's menu.
 
 ## Building it yourself
 
@@ -189,8 +186,7 @@ Notes for an AI agent setting this up for someone.
   and `fr165m` only.
 - It's in the Connect IQ store at
   `https://apps.garmin.com/apps/33290c24-610d-41c1-928f-a6cfd1047e51`,
-  installed from Garmin's Connect IQ phone app. The store has 1.0.0, without
-  the setting, until 1.1.0 is approved there.
+  installed from Garmin's Connect IQ phone app.
 - To install the latest without the store, download `DotFace-fr165.prg` or
   `DotFace-fr165m.prg` from
   `https://github.com/tomkp/garmin-dots/releases/latest/download/` and copy it
